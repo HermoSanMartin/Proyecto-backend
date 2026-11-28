@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Request, Response, status
 
 from app.application.services.auth_service import AuthService
+from app.domain.excepciones import NoAutenticado
 from app.domain.usuario import Usuario
 from app.infrastructure.config import configuracion
 from app.presentation.dependencies import obtener_servicio_auth, obtener_usuario_actual
@@ -89,7 +90,7 @@ def obtener_perfil_actual(usuario: Usuario = Depends(obtener_usuario_actual)):
     responses={
         401: {
             "model": RespuestaError,
-            "description": "Refresh token invalido, expirado o reutilizado",
+            "description": "Refresh token invalido, ausente, expirado o reutilizado",
         }
     },
 )
@@ -101,6 +102,8 @@ def refrescar_sesion(
 ):
     token_body = datos.refresh_token if datos else None
     refresh_actual = extraer_refresh_token(request, token_body)
+    if not refresh_actual:
+        raise NoAutenticado("Se requiere un refresh token valido")
     nuevo_access, nuevo_refresh = servicio.renovar_tokens(refresh_actual)
     establecer_cookie_refresh(response, nuevo_refresh)
     usuario = servicio.obtener_usuario_desde_access_token(nuevo_access)
@@ -116,6 +119,12 @@ def refrescar_sesion(
     "/logout",
     response_model=MensajeOperacionRespuesta,
     summary="Cerrar sesion y revocar refresh token",
+    responses={
+        401: {
+            "model": RespuestaError,
+            "description": "Refresh token ausente o sesion no iniciada",
+        }
+    },
 )
 def cerrar_sesion(
     request: Request,
@@ -125,6 +134,8 @@ def cerrar_sesion(
 ):
     token_body = datos.refresh_token if datos else None
     refresh_actual = extraer_refresh_token(request, token_body)
+    if not refresh_actual:
+        raise NoAutenticado("Se requiere un refresh token valido")
     servicio.cerrar_sesion(refresh_actual)
     limpiar_cookie_refresh(response)
     return MensajeOperacionRespuesta(mensaje="Sesion cerrada correctamente")
