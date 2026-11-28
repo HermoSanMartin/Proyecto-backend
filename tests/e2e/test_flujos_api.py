@@ -343,3 +343,10 @@ def test_renovacion_y_logout_con_cookie_requieren_cabecera_csrf(client: Client, 
     cabecera = {"X-CSRF-Protection": "1"}
     assert client.post("/api/v1/auth/refresh", headers=cabecera).status_code == 200
     assert client.post("/api/v1/auth/logout", headers=cabecera).status_code == 200
+
+
+def test_renovacion_y_logout_sin_token_devuelven_401(client):
+    for ruta in ("refresh", "logout"):
+        respuesta = client.post(f"/api/v1/auth/{ruta}")
+        assert respuesta.status_code == 401
+        assert respuesta.json()["error"]["code"] == "UNAUTHORIZED"
