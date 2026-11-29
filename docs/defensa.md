@@ -107,3 +107,15 @@ Para repetir la prueba durante la defensa:
 Cada responsable sube sus resultados desde su rama y abre un PR con su cuenta. Felipe verifica que las dos pruebas usan el mismo artista y la misma revisión desplegada. Fabián y Sebastián revisan los pasos del otro y los ensayan para la defensa. Al terminar, Felipe incorpora los enlaces y actualiza los estados de la tabla según los resultados reales.
 
 En la preparación se utilizó Codex para apoyar la implementación, pruebas y documentación. El equipo debe revisar el material y explicar las decisiones que presente.
+
+
+### Verificación de persistencia repetida por Sebastián
+
+El 28 de noviembre de 2026, Sebastián San Martín repitió la comprobación de persistencia desde el panel de Kubero UCT, con su propia cuenta. La imagen en servicio fue la de `v1.0`, con SHA `52823c3c3c14e9d4d9c4c445bb4c2e04a433390d`. Se reinició solo la aplicación `galeria-arte-g7`. PostgreSQL siguió en su propio pod, `galeria-arte-g7-postgres-0`.
+
+| Observación | Antes | Después |
+| --- | --- | --- |
+| Pod web | `web-7f8cd99649-mwpw2` | `web-5d9cf89c57-bqr7c` |
+| Artista consultado por ID | 3 · Permisos G7 e1dd40a6 | 3 · Permisos G7 e1dd40a6 |
+
+Durante el reemplazo, Kubero mostró brevemente los dos pods («2 de 1 listos») y después dejó solo el nuevo. La consulta [GET /api/v1/artistas/3](https://galeria-arte-g7.inf.uct.cl/api/v1/artistas/3) devolvió el mismo ID y el mismo nombre antes y después del reinicio.
