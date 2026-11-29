@@ -112,3 +112,13 @@ La cookie de renovación usa `HttpOnly`, se limita a `/api/v1/auth` y emplea `Sa
 Para la defensa, registra una cuenta desechable con `POST /api/v1/auth/registro` y abre una sesión. Solicita el correo con `POST /api/v1/auth/solicitar-recuperacion`, abre el mensaje en Mailpit y toma el parámetro `token` del enlace. Desde Postman envía `POST /api/v1/auth/restablecer-password` con los campos `token` y `nueva_password`: el primer envío devuelve 200 y el segundo, con el mismo token, devuelve 401. Comprueba que la sesión anterior ya no permite consultar `GET /api/v1/auth/me` y que sólo la nueva contraseña permite iniciar sesión. Muestra los estados HTTP y oculta los secretos. El ensayo automatizado se ejecuta con `python -m pytest tests/e2e -k recuperacion_uso_unico`.
 
 El [guion de defensa](docs/defensa.md) reúne el ensayo de diez minutos, los puntos P1–P7 y las evidencias de participación.
+
+
+## Uso de inteligencia artificial
+
+El curso permite apoyo de IA, y el equipo registra aquí su uso:
+
+- **Codex** apoyó la implementación de seguridad, pruebas, CI/CD y documentación del tramo final, a solicitud de Felipe Lienlaf (ver `docs/defensa.md`).
+- **Claude** apoyó a Sebastián San Martín en la guía de la entrega, en las pruebas unitarias de las reglas de préstamo (`tests/unit/test_reglas_prestamo.py`) y en la limpieza de la carpeta `test/`, cuyas pruebas aceptaban 404 como éxito.
+
+Todo el código con apoyo de IA fue ejecutado y revisado por el integrante que lo incorporó. Cada integrante debe poder explicarlo en la defensa.
