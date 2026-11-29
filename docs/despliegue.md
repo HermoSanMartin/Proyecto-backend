@@ -64,7 +64,7 @@ Localiza la última revisión saludable aprobada por CI y su digest o SHA. Compa
 | Evidencia por vincular | Estado |
 | --- | --- |
 | Dos enlaces de Actions para fallo controlado y ejecución corregida | En la misma revisión `a5c77f0`, Ruff falló y Docker quedó omitido con la simulación activa. Al desactivarla pasaron calidad y construcción. [Fallo controlado](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45844999806) · [Repetición limpia](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845029478) |
-| Ejecución aprobada de main para el commit final y artefacto o digest | [CI aprobada de main](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114) · [Reportes de pruebas y cobertura](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114/artifacts/15130537709) · Revisión de v1.0 `52823c3` · [Imagen validada](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114/artifacts/15131662031) |
+| Ejecución aprobada de main para el commit final y artefacto o digest | [CI aprobada de main](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114) · [Reportes de pruebas y cobertura](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114/artifacts/15130537709) · Revisión inicial de v1.0 `52823c3` (el tag se movió después, ver «Cambio de revisión de v1.0») · [Imagen validada](https://github.com/HermoSanMartin/Proyecto-backend/actions/runs/45845442114/artifacts/15131662031) |
 | Nombre en Kuberos UCT, URL HTTPS, historial de despliegue y SHA servido | [Aplicación y eventos de producción](https://kubero.inf.uct.cl/pipeline/galeria-arte-g7/production/galeria-arte-g7/detail) · imagen GHCR etiquetada con el SHA completo de main indicado arriba |
 | Salud y persistencia (26 de noviembre de 2026, hora de Chile) | HTTPS 200, `{"estado":"ok"}`. Alta de usuario de prueba 201, ID 3. Tras reiniciar la API desde Kubero, login 200 con el mismo ID 3. PostgreSQL usa un volumen persistente CephFS de 1 GiB. |
 | Persistencia del artista en v1.0 | El artista 3 conservó su nombre tras el reemplazo del pod. [Pods, SHA y resultados HTTPS](defensa.md#persistencia-del-artista--procedimiento-para-sebastián) |
@@ -85,3 +85,7 @@ Se extrajo el código de cada revisión con `git archive` y se inició un proces
 | Restauración | v1.0 (`52823c3`) | 200, ok | 200, coincide | `b38d024fae10` |
 
 El ID 3 de este ensayo pertenece exclusivamente a la base temporal local. La evidencia de PostgreSQL en Kubero corresponde a la prueba de reinicio documentada en la guía de defensa.
+
+## Cambio de revisión de v1.0
+
+El 28 de noviembre de 2026 el tag `v1.0` se movió desde `52823c3` hasta el último commit integrado de `main`, con CI en verde, para incluir los aportes posteriores de los integrantes. El 29 de noviembre se actualizó en Kubero la etiqueta de la imagen `ghcr.io/hermosanmartin/galeria-arte-api` al SHA del commit final, y se comprobó que la salud responde 200 con `{"estado":"ok"}` y que el artista 3 conserva su nombre. Las evidencias del 26 y 27 de noviembre corresponden a la revisión `52823c3`, que era la que estaba en servicio entonces.
